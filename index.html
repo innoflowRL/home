@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
   <head>
@@ -5,39 +6,53 @@
     <link rel="icon" type="image/png" href="src/assets/logo3.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#071026" />
+
+    <!-- SEO Metadata -->
     <meta name="description" content="IFRL - InnoFlow Research Labs: Engineering research and development solutions backed by IIT Madras excellence." />
-    <meta name="og:title" content="InnoFlow Research Labs" />
-    <meta name="og:description" content="Engineering research and development solutions" />
-    <meta name="og:image" content="src/assets/logo3.png" />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Open Graph Metadata -->
+    <meta property="og:title" content="InnoFlow Research Labs" />
+    <meta property="og:description" content="Engineering research and development solutions" />
+    <meta property="og:image" content="src/assets/logo3.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://innoflow.in/" />
+
+    <!-- Twitter Metadata -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="InnoFlow Research Labs" />
     <meta name="twitter:description" content="Engineering research and development solutions" />
-    
+    <meta name="twitter:image" content="src/assets/logo3.png" />
+
     <!-- Critical resource preconnects -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preconnect" href="https://cdn.jsdelivr.net" />
     <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com" />
-    
+
     <!-- Preload critical fonts for above-the-fold text -->
     <link rel="preload" href="https://fonts.googleapis.com/css2?family=Audiowide&family=Inter:wght@300;400;600;700&display=swap" as="style" />
     <link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet" />
-    
+
     <!-- Preload icon fonts to prevent layout shift (CLS) -->
     <link rel="preload" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" />
     <link rel="preload" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" as="style" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css" />
+
+    <!-- Canonical URL -->
     <link rel="canonical" href="https://innoflow.in/" />
+
     <!-- Preload critical image (logo) for header -->
     <link rel="preload" href="/src/assets/logo3.png" as="image" type="image/png" />
-    
+
     <title>InnoFlow Research Labs - Engineering Excellence</title>
   </head>
+
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
-    
+
     <!-- Web Vitals Performance Monitoring -->
     <script>
       // Measure Core Web Vitals (LCP, FCP, CLS)
@@ -46,19 +61,28 @@
         const lcpObserver = new PerformanceObserver((list) => {
           const entries = list.getEntries();
           const lastEntry = entries[entries.length - 1];
-          console.log('🎯 LCP (Largest Contentful Paint):', Math.round(lastEntry.renderTime || lastEntry.loadTime), 'ms');
+
+          if (lastEntry) {
+            console.log('🎯 LCP (Largest Contentful Paint):', Math.round(lastEntry.renderTime || lastEntry.loadTime), 'ms');
+          }
         });
+
         lcpObserver.observe({ entryTypes: ['largest-contentful-paint'] });
-        
+
         // FCP - First Contentful Paint
         const fcpObserver = new PerformanceObserver((list) => {
           const entries = list.getEntries();
-          console.log('⚡ FCP (First Contentful Paint):', Math.round(entries[0].startTime), 'ms');
+
+          if (entries.length > 0) {
+            console.log('⚡ FCP (First Contentful Paint):', Math.round(entries[0].startTime), 'ms');
+          }
         });
+
         fcpObserver.observe({ entryTypes: ['paint'] });
-        
+
         // CLS - Cumulative Layout Shift
         let clsValue = 0;
+
         const clsObserver = new PerformanceObserver((list) => {
           for (const entry of list.getEntries()) {
             if (!entry.hadRecentInput) {
@@ -67,9 +91,10 @@
             }
           }
         });
+
         clsObserver.observe({ entryTypes: ['layout-shift'] });
       }
-      
+
       // Log when page is fully interactive
       window.addEventListener('load', () => {
         const perfData = performance.timing;
